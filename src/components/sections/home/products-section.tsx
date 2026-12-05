@@ -137,11 +137,11 @@ export function ProductsSection() {
   const slideTransition = reduceMotion
     ? { duration: 0 }
     : {
-        type: "spring" as const,
-        stiffness: 170,
-        damping: 28,
-        mass: 1,
-      };
+      type: "spring" as const,
+      stiffness: 170,
+      damping: 28,
+      mass: 1,
+    };
 
   return (
     <section
@@ -266,15 +266,15 @@ export function ProductsSection() {
                     ? center
                     : distance < 0
                       ? center -
-                        smallWidth -
-                        gap +
-                        (distance + 1) *
-                          (smallWidth + gap)
+                      smallWidth -
+                      gap +
+                      (distance + 1) *
+                      (smallWidth + gap)
                       : center +
-                        bigWidth +
-                        gap +
-                        (distance - 1) *
-                          (smallWidth + gap);
+                      bigWidth +
+                      gap +
+                      (distance - 1) *
+                      (smallWidth + gap);
 
                 // Mobile: active card and the next-card preview.
                 const visible = mobile
@@ -318,10 +318,9 @@ export function ProductsSection() {
                         relative flex h-full flex-col
                         overflow-hidden rounded-2xl
                         bg-white p-3 sm:p-5
-                        ${
-                          selected
-                            ? "border-2 border-[#FF6500] shadow-[0_15px_40px_rgba(255,101,0,0.10)]"
-                            : "border border-[#E5E5E5] shadow-[0_6px_24px_rgba(0,0,0,0.06)]"
+                        ${selected
+                          ? "border-2 border-[#FF6500] shadow-[0_15px_40px_rgba(255,101,0,0.10)]"
+                          : "border border-[#E5E5E5] shadow-[0_6px_24px_rgba(0,0,0,0.06)]"
                         }
                       `}
                     >
@@ -356,7 +355,8 @@ export function ProductsSection() {
                           alt=""
                           width={300}
                           height={100}
-                          className="h-auto w-full"
+                          style={{ width: "100%", height: "auto" }}
+                          className="object-contain"
                         />
                       </div>
 

@@ -21,9 +21,9 @@ import { motion, useReducedMotion } from "motion/react";
 const contactDetails = [
   {
     title: "Hotline",
-    value: "+91 73737 48338",
+    value: "+91 73737 18338",
     description: "Mon - Fri, 9:00 AM - 6:00 PM",
-    href: "tel:+917373748338",
+    href: "tel:+917373718338",
     icon: Phone,
   },
   {
@@ -92,9 +92,9 @@ export function ContactSupport() {
         reduceMotion
           ? false
           : {
-              opacity: 0,
-              x: 35,
-            }
+            opacity: 0,
+            x: 35,
+          }
       }
       whileInView={{
         opacity: 1,

@@ -72,7 +72,7 @@ export function AboutSection() {
                 />
               </div>
 
-              {/* BOTTOM RIGHT BRAND NAME */}
+              {/* BOTTOM RIGHT BRAND NAME — ASPECT RATIO FIX */}
               <div
                 aria-hidden="true"
                 className="
@@ -86,8 +86,11 @@ export function AboutSection() {
                   alt=""
                   width={160}
                   height={42}
+                  style={{
+                    height: "auto",
+                  }}
                   className="
-                    h-auto w-[120px]
+                    w-[120px]
                     object-contain
                     lg:w-[150px]
                   "

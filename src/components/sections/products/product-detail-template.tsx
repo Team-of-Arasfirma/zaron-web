@@ -7,7 +7,6 @@ import { ProductDetailHero } from "./product-detail-hero";
 import { ProductRoofingProfiles } from "./product-roofing-profiles";
 import { ProductAvailableColours } from "./product-available-colours";
 import { ProductTechnicalSpecifications } from "./product-technical-specifications";
-import { ProductOverview } from "./product-overview";
 import { ProductKeyFeatures } from "./product-key-features";
 import { ProductDetailSelection } from "./product-detail-selection";
 
@@ -45,7 +44,7 @@ export function ProductDetailTemplate({
         {/* 04. TECHNICAL SPECIFICATIONS */}
         <ProductTechnicalSpecifications detail={detail} />
 
-        {/* 02. ROOFING PROFILES — ALWAYS VISIBLE */}
+        {/* 02. ROOFING PROFILES */}
         <ProductRoofingProfiles
           product={product}
           detail={detail}
@@ -54,13 +53,8 @@ export function ProductDetailTemplate({
         {/* 03. AVAILABLE COLOURS */}
         <ProductAvailableColours colors={detail.colors} />
 
-        
-
         {/* 05. PRODUCT OVERVIEW */}
-      { /* <ProductOverview
-          product={product}
-          detail={detail}
-        />*/ }
+        {/* Currently disabled until content is approved. */}
 
         {/* 06. KEY FEATURES */}
         <ProductKeyFeatures features={detail.features} />

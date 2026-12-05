@@ -321,6 +321,16 @@ export function Footer() {
                   "
                 >
                   <a
+                    href="tel:+917373718338"
+                    className="
+                      block transition-colors
+                      hover:text-[#FF6500]
+                    "
+                  >
+                    +91 73737 18338
+                  </a>
+
+                  <a
                     href="tel:+917373748338"
                     className="
                       block transition-colors
@@ -340,10 +350,12 @@ export function Footer() {
                     +91 73737 78338
                   </a>
 
+
+
                   <p className="mt-1 text-[13px]">
                     Mon – Sat
-                     <br/>
-                     9:00AM – 6:00PM
+                    <br />
+                    9:00AM – 6:00PM
                   </p>
                 </div>
               </div>

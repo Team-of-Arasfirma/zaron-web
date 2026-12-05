@@ -15,7 +15,7 @@ type ProductCardProps = {
 export function ProductCard({ product }: ProductCardProps) {
   const reduceMotion = Boolean(useReducedMotion());
 
-  // ONLY Colour Coated Sheet has an active detail page.
+  // Only Colour Coated Sheet currently has an active detail page.
   const hasDetails =
     product.slug === "colour-coated-sheet" &&
     Boolean(product.detail);
@@ -49,15 +49,13 @@ export function ProductCard({ product }: ProductCardProps) {
           overflow-hidden bg-white
         "
       >
-        {/* LARGE ZARON WATERMARK */}
+        {/* ZARON WATERMARK */}
         <div
           aria-hidden="true"
           className="
             pointer-events-none
-            absolute
-            left-1/2 top-[3%]
-            z-0
-            w-[82%]
+            absolute left-1/2 top-[3%]
+            z-0 w-[82%]
             max-w-[320px]
             -translate-x-1/2
             select-none
@@ -66,9 +64,13 @@ export function ProductCard({ product }: ProductCardProps) {
           <Image
             src="/opacity/name-lo.svg"
             alt=""
-            width={320}
-            height={130}
-            className="h-auto w-full object-contain"
+            width={500}
+            height={158}
+            style={{
+              width: "100%",
+              height: "auto",
+            }}
+            className="object-contain"
           />
         </div>
 
@@ -79,10 +81,9 @@ export function ProductCard({ product }: ProductCardProps) {
               relative z-10
               h-[72%] w-[78%]
               max-h-[190px] max-w-[260px]
-              ${
-                hasDetails
-                  ? "transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transform-none"
-                  : ""
+              ${hasDetails
+                ? "transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transform-none"
+                : ""
               }
             `}
           >
@@ -119,6 +120,7 @@ export function ProductCard({ product }: ProductCardProps) {
             </span>
           </div>
         )}
+
       </div>
 
       {/* PRODUCT TITLE */}
@@ -159,10 +161,9 @@ export function ProductCard({ product }: ProductCardProps) {
           font-serif
           text-[13px]
           font-semibold
-          ${
-            hasDetails
-              ? "text-[#171717] transition-colors duration-300 group-hover:text-[#FF6500]"
-              : "text-[#999999]"
+          ${hasDetails
+            ? "text-[#171717] transition-colors duration-300 group-hover:text-[#FF6500]"
+            : "text-[#999999]"
           }
         `}
       >
@@ -232,10 +233,9 @@ export function ProductCard({ product }: ProductCardProps) {
         px-[14px] pt-[18px] pb-[16px]
         transition-shadow duration-300
         sm:px-[18px] sm:pt-[20px] sm:pb-[18px]
-        ${
-          hasDetails
-            ? "hover:shadow-[0_10px_28px_rgba(0,0,0,0.08)]"
-            : ""
+        ${hasDetails
+          ? "hover:shadow-[0_10px_28px_rgba(0,0,0,0.08)]"
+          : ""
         }
       `}
     >
