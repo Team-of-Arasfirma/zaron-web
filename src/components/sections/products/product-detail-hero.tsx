@@ -22,7 +22,6 @@ import type {
 import { Container } from "@/components/layout/container";
 import { ProductFeatureCards } from "./product-detail-shared";
 import { ProductDetailReveal } from "./product-detail-reveal";
-import { ProductColorSwatches } from "./product-available-colours";
 import { useProductColor } from "./product-detail-selection";
 
 type ProductDetailHeroProps = {
@@ -54,7 +53,6 @@ export function ProductDetailHero({
     detail.introduction ?? product.description;
 
   const gallery = detail.gallery ?? [];
-  const colors = detail.colors ?? [];
 
   return (
     <section
@@ -149,16 +147,20 @@ export function ProductDetailHero({
               <ChevronRight size={13} />
             </li>
 
-            <li
-              aria-current="page"
-              className="
-                max-w-full
-                font-medium
-                break-words
-                text-[#282828]
-              "
-            >
-              {product.name}
+            <li>
+              <Link
+                href="/products"
+                aria-current="page"
+                className="
+                  max-w-full
+                  font-medium
+                  break-words
+                  text-[#282828]
+                "
+                onClick={(event) => event.preventDefault()}
+              >
+                {product.name}
+              </Link>
             </li>
           </ol>
         </nav>
@@ -241,7 +243,6 @@ export function ProductDetailHero({
                 />
               </div>
             )}
-
           </ProductDetailReveal>
 
           {/* RIGHT SIDE */}
@@ -271,9 +272,9 @@ export function ProductDetailHero({
                     reduceMotion
                       ? false
                       : {
-                          opacity: 0,
-                          scale: 0.97,
-                        }
+                        opacity: 0,
+                        scale: 0.97,
+                      }
                   }
                   animate={{
                     opacity: 1,
@@ -328,25 +329,6 @@ export function ProductDetailHero({
                 </div>
               )}
             </div>
-
-            {/* COLOUR PREVIEW */}
-            {colors.length > 0 && (
-              <div
-                className="
-                  mt-6
-                  rounded-[14px]
-                  border border-[#E6E6E6]
-                  bg-white
-                  p-4
-                  sm:p-5
-                "
-              >
-                <ProductColorSwatches
-                  colors={colors}
-                  preview
-                />
-              </div>
-            )}
 
             {/* PRODUCT GALLERY */}
             {gallery.length > 0 && (
